@@ -1,0 +1,14 @@
+# Environment variables
+.env
+
+# Secret keys
+bridge/gcp-key.json
+*.json
+
+# Terraform state
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+.terraform/
+
+# Localstack cache
+.localstack/
