@@ -1,18 +1,23 @@
 import boto3
 
-# Connect to LocalStack SQS
+# Create SQS client (IMPORTANT: use HTTPS)
 sqs = boto3.client(
-    "sqs",
-    endpoint_url="http://localhost:4566",  # LocalStack SQS endpoint
-    region_name="us-east-1",
-    aws_access_key_id="test",
-    aws_secret_access_key="test",
+    'sqs',
+    region_name='us-east-1',
+    endpoint_url='https://localhost:4566',  # ✅ FIXED
+    aws_access_key_id='test',
+    aws_secret_access_key='test',
+    verify=False  # ✅ required for LocalStack HTTPS
 )
 
-# SQS queue URL
-QUEUE_URL = "http://localhost:4566/000000000000/my-queue"
+# Queue URL
+queue_url = 'https://localhost:4566/000000000000/data-processing-queue'
 
-# Send a test message
-sqs.send_message(QueueUrl=QUEUE_URL, MessageBody="Hello from SQS!")
+# Send message
+response = sqs.send_message(
+    QueueUrl=queue_url,
+    MessageBody='Hello Final Pipeline'
+)
 
-print("Message sent to SQS!")
+print("Message sent!")
+print(response)

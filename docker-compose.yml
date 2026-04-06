@@ -1,34 +1,35 @@
-version: "3.9"
-
 services:
   localstack:
-    image: localstack/localstack:latest
+    image: localstack/localstack:2.3
     container_name: localstack
     ports:
       - "4566:4566"
     environment:
-      - SERVICES=s3,sqs,dynamodb
+      - SERVICES=sqs
+      - EDGE_PORT=4566
       - DEBUG=1
       - AWS_DEFAULT_REGION=us-east-1
     volumes:
       - localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
 
   bridge:
     build: ./bridge
     container_name: bridge
-    ports:
-      - "8000:8000"
     depends_on:
       - localstack
     environment:
       - AWS_ACCESS_KEY_ID=test
       - AWS_SECRET_ACCESS_KEY=test
       - AWS_DEFAULT_REGION=us-east-1
+      - SQS_QUEUE_NAME=data-processing-queue
       - LOCALSTACK_ENDPOINT=http://localstack:4566
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json
+      - GOOGLE_APPLICATION_CREDENTIALS=/keys/service-account.json
       - GCP_PROJECT_ID=hybrid-cloud-pipeline-487314
+      - PUBSUB_TOPIC=localstack-events
     volumes:
-      - ./hybrid-cloud-pipeline-487314-2fcd83d1a900.json:/app/gcp-key.json
+      - ./gcp-credentials:/keys
 
+# ✅ THIS PART IS MISSING IN YOUR FILE
 volumes:
   localstack_data:

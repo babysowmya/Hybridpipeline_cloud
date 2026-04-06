@@ -1,14 +1,32 @@
-# Environment variables
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
 .env
 
-# Secret keys
-bridge/gcp-key.json
+# Secrets
+key.json
 *.json
 
-# Terraform state
-terraform/terraform.tfstate
-terraform/terraform.tfstate.backup
+# Terraform
 .terraform/
+*.tfstate
+*.tfstate.backup
 
-# Localstack cache
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+*.pid
+
+# GCP credentials
+*.pem
+
+# LocalStack
 .localstack/
